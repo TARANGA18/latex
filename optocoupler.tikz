@@ -1,0 +1,8 @@
+\begin{tikzpicture}[transform shape]
+	% Paths, nodes and wires:
+	\node[npn, photo] at (8.34, 3.75){};
+	\draw (7, 5.25) to[empty diode] (7, 2.25);
+	\node[shape=rectangle, draw={rgb,255:red,0;green,0;blue,0}, line width=0.5pt, dash pattern={on 2pt off 2pt}, minimum width=2.482cm, minimum height=2.232cm] at (7.5, 3.625){} node[anchor=south east, align=right, text width=2.112cm, inner sep=5.5pt] at (8.75, 2.5){};
+	\node[ground] at (7, 2.25){};
+	\node[shape=rectangle, rotate=90, minimum width=1.965cm, minimum height=0.465cm] at (9, 3.625){} node[anchor=center, align=center, text width=1.577cm, inner sep=6pt, rotate=90] at (9, 3.625){\small Optocoupler};
+\end{tikzpicture}
