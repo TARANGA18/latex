@@ -1,0 +1,44 @@
+\documentclass[border=2mm]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+
+\begin{tikzpicture}[transform shape]
+	% Paths, nodes and wires:
+	\node[shape=rectangle, draw={rgb,255:red,0;green,0;blue,0}, line width=0.5pt, minimum width=1.482cm, minimum height=1.732cm] at (6.75, 5.125){} node[anchor=center, align=center, text width=1.048cm, inner sep=6.4pt] at (6.75, 5.125){\textcolor{rgb,255:red,0;green,0;blue,0}{PV\\Module}};
+	\draw (6.75, 7.5) to[short] (6.75, 6);
+	\draw (6.75, 4.25) to[short] (6.75, 2);
+	\node[nigfete] at (10, 3.27){};
+	\node[jump crossing] at (8, 7.5){};
+	\draw (12, 7.5) to[short] (12, 3);
+	\draw (12.25, 6.375) to[short] (10.492, 6.374);
+	\node[shape=rectangle, fill={rgb,255:red,255;green,255;blue,255}, draw={rgb,255:red,0;green,0;blue,0}, line width=0.5pt, minimum width=2.982cm, minimum height=0.732cm] at (12.5, 6.375){} node[anchor=center, align=center, text width=2.612cm, inner sep=5.5pt] at (12.5, 6.375){Control Circuit};
+	\draw (10.492, 6.374) to[short] (10.5, 8);
+	\node[jump crossing] at (10.5, 7.5){};
+	\draw (10.5, 8) to[short] (8, 8);
+	\draw [color=blue,thick](11, 4) to[short] (11, 2);
+	\draw (8, 3) to[short] (8, 7.36);
+	\draw (10, 4.04) to[battery] (10, 7.5);
+	\draw (12, 7.5) to[short] (10.64, 7.5);
+	\draw (10.36, 7.5) to[short] (8.14, 7.5);
+	\draw (9, 3) to[short] (8, 3);
+	\draw (8, 7.64) to[short] (8, 8);
+	\draw (10, 4) to[short] (12, 4);
+	\draw (6.75, 7.5) to[short] (7.86, 7.5);
+	\node[ground] at (12, 3){};
+	\node[sground] at (7.5, 2){};
+	\draw (10, 2.5) to[short] (10, 2);
+	\node[circ](N1) at (8.25, 3){} node[anchor=north] at (N1.south){$V_{in}$};
+	\node[circ](N2) at (9.02, 3.001){} node[anchor=north] at (N2.south){$G$};
+	\node[circ](N3) at (10, 2.5){} node[anchor=west] at (N3.east){$S$};
+	\node[circ](N4) at (10, 4){} node[anchor=east] at (N4.west){$D$};
+	\node[circ](N5) at (10.492, 6.374){} node[anchor=north] at (N5.south){$V_{in}$};
+	\node[circ] at (10, 2){};
+	\node[circ] at (11, 2){};
+	\node[circ] at (11, 4){};
+	\draw (6.75, 2) to[short] (10, 2);
+	\draw [color=blue,thick](11, 2) to[short] (10, 2);
+\end{tikzpicture}
+
+
+\end{document}
