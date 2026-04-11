@@ -1,0 +1,64 @@
+\documentclass{article}
+\usepackage{circuitikz}
+\usetikzlibrary{shapes.geometric}
+\begin{document}
+
+\begin{center}
+\begin{tikzpicture}[transform shape]
+	% Paths, nodes and wires:
+	\node[shape=rectangle, minimum width=1.215cm, minimum height=0.965cm](N1) at (7.5, -4.5){} node[anchor=center] at (N1.text){$V_{out}$} node[anchor=north west, align=left, text width=0.827cm, inner sep=6pt] at (6.875, -4){};
+	\node[shape=rectangle, minimum width=1.465cm, minimum height=0.465cm](N2) at (7.5, -7.5){} node[anchor=center] at (N2.text){$0v$} node[anchor=north west, align=left, text width=1.077cm, inner sep=6pt] at (6.75, -7.25){};
+	\node[shape=rectangle, minimum width=0.965cm, minimum height=0.465cm](N3) at (6.5, -1.25){} node[anchor=center] at (N3.text){$V_{DD}$} node[anchor=north west, align=left, text width=0.577cm, inner sep=6pt] at (6, -1){};
+	\node[shape=rectangle, minimum width=0.965cm, minimum height=0.465cm](N4) at (6.5, -3.25){} node[anchor=center] at (N4.text){$R_{L}$} node[anchor=north west, align=left, text width=0.577cm, inner sep=6pt] at (6, -3){};
+	\draw (5.02, -6.02) to[american resistor] (3.25, -6);
+	\draw (6, -5.25) to[american resistor] (6, -1.5);
+	\draw (3.25, -6) to[short] (2.5, -6);
+	\draw (2.5, -6) to[short] (1.75, -6);
+	\draw (2.5, -6) to[short] (2.5, -6.75);
+	\draw (6, -6.79) to[short] (2.5, -6.75);
+	\draw (6, -6.79) to[short] (6, -7.5);
+	\draw (5, -7.5) to[short] (7, -7.5);
+	\draw (6, -1.5) to[short] (5, -1.5);
+	\draw (7, -1.5) to[short] (6, -1.5);
+	\draw (6, -4.5) to[short] (7, -4.5);
+	
+    % MOSFET Node
+	\node[nigfetebulk] (mos1) at (6, -5.751){};
+    % Circle around MOSFET
+    \draw (mos1.center) [xshift=-0.15cm] circle (0.7cm);
+
+	\draw (6, -6.52) to[short] (6, -6.79);
+	\node[circ] at (2.5, -6){};
+	\node[circ] at (6, -6.79){};
+	\node[circ] at (6, -4.5){};
+	\node[circ] at (6, -1.5){};
+	\node[circ] at (6, -7.5){};
+	\node[shape=rectangle, minimum width=1.965cm, minimum height=0.715cm](N5) at (1.25, -6){} node[anchor=center] at (N5.text){$V_{in}$} node[anchor=north west, align=left, text width=1.577cm, inner sep=6pt] at (0.25, -5.625){};
+	\node[shape=rectangle, minimum width=1.215cm, minimum height=0.715cm](N6) at (4.125, -5.5){} node[anchor=center] at (N6.text){$R_{in}$} node[anchor=north west, align=left, text width=0.827cm, inner sep=6pt] at (3.5, -5.125){};
+	\node[ocirc] at (5.02, -6.02){};
+	\node[circ] at (5.02, -6.02){};
+	\node[shape=rectangle, minimum width=0.965cm, minimum height=0.715cm] at (5, -5.75){} node[anchor=center, align=center, text width=0.577cm, inner sep=6pt] at (5, -5.75){G};
+	\node[shape=rectangle, minimum width=0.715cm, minimum height=0.465cm] at (6.25, -5){} node[anchor=center, align=center, text width=0.327cm, inner sep=6pt] at (6.25, -5){D};
+	\node[shape=rectangle, minimum width=0.715cm, minimum height=0.465cm] at (6.25, -6.25){} node[anchor=center, align=center, text width=0.327cm, inner sep=6pt] at (6.25, -6.25){S};
+	\node[circ] at (6, -4.981){};
+	\node[circ] at (6, -6.25){};
+    
+	\node[shape=rectangle, minimum width=1.215cm, minimum height=0.965cm](N7) at (10.75, -4.5){} node[anchor=center] at (N7.text){$V_{out}$} node[anchor=north west, align=left, text width=0.827cm, inner sep=6pt] at (10.125, -4){};
+	\node[shape=rectangle, minimum width=1.465cm, minimum height=0.465cm](N8) at (10.75, -7.5){} node[anchor=center] at (N8.text){$0v$} node[anchor=north west, align=left, text width=1.077cm, inner sep=6pt] at (10, -7.25){};
+	\node[shape=rectangle, minimum width=0.965cm, minimum height=0.465cm](N9) at (9.75, -1.25){} node[anchor=center] at (N9.text){$V_{DD}$} node[anchor=north west, align=left, text width=0.577cm, inner sep=6pt] at (9.25, -1){};
+	\node[shape=rectangle, minimum width=0.965cm, minimum height=0.465cm](N10) at (9.75, -3.25){} node[anchor=center] at (N10.text){$R_{L}$} node[anchor=north west, align=left, text width=0.577cm, inner sep=6pt] at (9.25, -3){};
+	\draw (8.25, -7.5) to[short] (10.25, -7.5);
+	\draw (9.25, -1.5) to[short] (8.25, -1.5);
+	\draw (10.25, -1.5) to[short] (9.25, -1.5);
+	\draw (9.25, -4.5) to[short] (10.25, -4.5);
+	\node[circ] at (9.25, -4.5){};
+	\node[circ] at (9.25, -1.5){};
+	\node[circ] at (9.25, -7.5){};
+    
+	\draw (9.25, -5.25) to[cute open switch] (9.25, -6.52);
+	\draw (9.25, -1.5) to[american resistor] (9.25, -5.5);
+	\draw (9.25, -6.52) to[short] (9.25, -7.5);
+\end{tikzpicture}
+\end{center}
+
+\end{document}
