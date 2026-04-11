@@ -1,0 +1,37 @@
+\documentclass[border=2mm]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\begin{tikzpicture}[transform shape]
+	% Paths, nodes and wires:
+	\node[nigfete] at (5.23, -6.981){};
+	\draw (5.23, -6.21) to[short] (5.23, -5.751);
+	\draw (5.23, -5.751) to[short] (5.98, -5.751);
+	\draw (5.98, -5.751) to[american resistor] (5.98, -3.001);
+	\draw (5.98, -3.001) to[short] (2.73, -3.001);
+	\draw (2.73, -3.001) to[american resistor] (2.73, -5.751);
+	\draw (4.25, -7.25) to[short] (0.98, -7.25);
+	\draw (2.73, -10.5) to[empty ZZener diode] (2.73, -7.25);
+	\node[npn] at (0.98, -8.02){};
+	\draw (0.14, -8.02) to[american resistor] (-2.36, -8.02);
+	\node[ground] at (0.98, -10.5){};
+	\node[ground] at (2.73, -10.5){};
+	\node[ground] at (5.23, -10.5){};
+	\draw (0.98, -8.79) to[short] (0.98, -10.5);
+	\draw (5.23, -10.5) to[short] (5.23, -7.75);
+	\draw (2.73, -7.25) to[short] (2.73, -5.751);
+	\node[shape=rectangle, minimum width=1.465cm, minimum height=0.715cm](N1) at (6.75, -4.375){} node[anchor=center] at (N1.text){$R_l$} node[anchor=north west, align=left, text width=1.077cm, inner sep=6pt] at (6, -4){};
+	\node[shape=rectangle, minimum width=1.465cm, minimum height=0.715cm](N2) at (2, -4.5){} node[anchor=center] at (N2.text){$R_1$} node[anchor=north west, align=left, text width=1.077cm, inner sep=6pt] at (1.25, -4.125){};
+	\node[shape=rectangle, minimum width=1.465cm, minimum height=0.715cm](N3) at (-1, -7.625){} node[anchor=center] at (N3.text){$R_B$} node[anchor=north west, align=left, text width=1.077cm, inner sep=6pt] at (-1.75, -7.25){};
+	\node[shape=rectangle, minimum width=1.465cm, minimum height=0.715cm](N4) at (8.5, -3){} node[anchor=center] at (N4.text){$V_{DD}$} node[anchor=north west, align=left, text width=1.077cm, inner sep=6pt] at (7.75, -2.625){};
+	\draw (5.98, -3.001) to[short] (8, -3);
+	\node[ocirc] at (8, -3){};
+	\node[circ] at (4.25, -7.25){};
+	\node[circ] at (5.23, -6.211){};
+	\node[ocirc] at (-2.36, -8.02){};
+	\node[shape=rectangle, minimum width=1.465cm, minimum height=0.715cm](N5) at (-2.75, -8){} node[anchor=center] at (N5.text){$V_{in}$} node[anchor=north west, align=left, text width=1.077cm, inner sep=6pt] at (-3.5, -7.625){};
+	\node[shape=rectangle, minimum width=1.465cm, minimum height=0.715cm](N6) at (3.5, -9){} node[anchor=center] at (N6.text){$V_{z}$} node[anchor=north west, align=left, text width=1.077cm, inner sep=6pt] at (2.75, -8.625){};
+	\node[shape=rectangle, minimum width=4.715cm, minimum height=0.715cm](N7) at (-0.375, -5.75){} node[anchor=center] at (N7.text){$V_{in}=Low$} node[anchor=west, align=left, text width=4.327cm, inner sep=6pt] at (-2.75, -5.75){off state,};
+	\node[shape=rectangle, minimum width=4.715cm, minimum height=0.715cm](N8) at (-0.375, -6.375){} node[anchor=center] at (N8.text){$V_{in}=High$} node[anchor=west, align=left, text width=4.327cm, inner sep=6pt] at (-2.75, -6.375){on state,};
+\end{tikzpicture}
+\end{document}
