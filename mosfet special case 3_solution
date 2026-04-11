@@ -1,0 +1,52 @@
+\documentclass[border=2mm]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+
+\begin{tikzpicture}[transform shape]
+	% Paths, nodes and wires:
+	\node[shape=rectangle, draw={rgb,255:red,0;green,0;blue,0}, line width=0.5pt, dash pattern={on 2pt off 2pt}, minimum width=2.482cm, minimum height=2.232cm] at (7.5, 3.625){} node[anchor=south east, align=right, text width=2.112cm, inner sep=5.5pt] at (8.75, 2.5){};
+	\node[npn, photo] at (8.25, 3.73){};
+	\draw (7, 5.25) to[empty diode] (7, 2.25);
+	\node[ground] at (7, 2.25){};
+	\node[shape=rectangle, rotate=90, minimum width=1.965cm, minimum height=0.465cm] at (9, 3.625){} node[anchor=center, align=center, text width=1.577cm, inner sep=6pt, rotate=90] at (9, 3.625){\small Optocoupler};
+	\draw (5, 1.75) to[pvmodule, l={$PV Module$}] (5, 5.75);
+	\draw (10, 8) to[american resistor] (10, 5);
+	\draw (10, 1.25) to[empty ZZener diode] (10, 5);
+	\node[nigfete] at (11.75, 5.48){};
+	\draw (12.25, 6.25) to[battery] (12.25, 8);
+	\node[shape=rectangle, draw={rgb,255:red,0;green,0;blue,0}, line width=0.5pt, minimum width=1.982cm, minimum height=1.232cm] at (15, 6.25){} node[anchor=center, align=center, text width=1.612cm, inner sep=5.5pt] at (15, 6.25){Control Circuit};
+	\draw (12.25, 8) to[short] (15, 8);
+	\draw (12.25, 8) to[short] (5, 8);
+	\draw (5, 5.75) to[short] (5, 8);
+	\draw (15, 8) to[short] (15, 6.875);
+	\draw (15, 5.625) to[short] (15, 4);
+	\draw (11.75, 6.25) to[short] (12.25, 6.25);
+	\draw (12.25, 6.25) to[short] (12.25, 5);
+	\draw (12.25, 5) to[short] (15, 5);
+	\node[ground] at (15, 4){};
+	\draw (14, 6.25) to[short] (13.25, 6.25);
+	\draw (5, 1.75) to[short] (5, 1.25);
+	\draw (5, 1.25) to[short] (11.75, 1.25);
+	\node[sground] at (8.25, 0.75){};
+	\draw (8.25, 2.96) to[short] (8.25, 0.75);
+	\node[jump crossing] at (10, 5.2){};
+	\draw (9.86, 5.2) to[short] (8.2, 5.2);
+	\draw (8.25, 4.5) to[short] (8.2, 5.2);
+	\draw (11.75, 4.71) to[short] (11.75, 1.25);
+	\draw (10.77, 5.21) to[short] (10.14, 5.2);
+	\node[circ] at (7, 5.25){};
+	\node[circ] at (11.75, 6.25){};
+	\node[circ] at (11.75, 4.71){};
+	\node[circ] at (10.77, 5.21){};
+	\node[circ] at (13.25, 6.25){};
+	\node[shape=rectangle, minimum width=0.765cm, minimum height=0.565cm](N1) at (6.6, 5.25){} node[anchor=center] at (N1.text){$V_{in}$} node[anchor=north west, align=left, text width=0.377cm, inner sep=6pt] at (6.2, 5.55){};
+	\node[shape=rectangle, minimum width=0.765cm, minimum height=0.565cm](N2) at (13.25, 5.95){} node[anchor=center] at (N2.text){$V_{in}$} node[anchor=north west, align=left, text width=0.377cm, inner sep=6pt] at (12.85, 6.25){};
+	\node[shape=rectangle, minimum width=0.765cm, minimum height=0.565cm](N3) at (9.4, 6.4){} node[anchor=center] at (N3.text){$R_1$} node[anchor=north west, align=left, text width=0.377cm, inner sep=6pt] at (9, 6.7){};
+    \draw [dashed](13.25, 6.25) to[short] (13.25, 9);
+	\draw [dashed](7, 5.25) to[short] (7, 9);
+	\draw [dashed](7, 9) to[short] (13.25, 9);
+    
+\end{tikzpicture}
+
+\end{document}
